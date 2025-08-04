@@ -1,0 +1,165 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<div class="analytics-container">
+    <div class="toggle-buttons">
+        <button id="expensesBtn" class="active" onclick="loadAnalytics('expenses', currentPeriod)">Расходы</button>
+        <button id="incomesBtn" onclick="loadAnalytics('incomes', currentPeriod)">Доходы</button>
+    </div>
+    <div class="time-period-buttons">
+        <button class="active" onclick="changePeriod('week')">За неделю</button>
+        <button onclick="changePeriod('month')">За месяц</button>
+        <button onclick="changePeriod('year')">За год</button>
+    </div>
+    <div class="chart-container">
+        <div style="width:600px;margin:0 auto;">
+            <canvas id="analyticsChart"></canvas>
+            <div id="noDataMessage">За выбранный период записей не обнаружено</div>
+        </div>
+    </div>
+    <div class="download-section">
+        <h3 style="text-align:center">Скачать отчёт</h3>
+        <div class="download-menu">
+            <div class="grouping-options">
+                <label><input type="radio" name="grouping" value="category" checked> Группировка по категориям</label>
+                <label><input type="radio" name="grouping" value="date"> Группировка по дате</label>
+            </div>
+
+            <div class="file-format-options">
+                <label><input type="radio" name="fileFormat" value="excel" checked> Excel</label>
+                <label><input type="radio" name="fileFormat" value="word"> Word</label>
+            </div>
+            <button onclick="downloadReport()">Скачать</button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    let currentPeriod = 'week'; // Default period
+
+    document.addEventListener('DOMContentLoaded', function() {
+        loadAnalytics('expenses', currentPeriod); // Load expenses data by default
+    });
+
+    function changePeriod(period) {
+        currentPeriod = period;
+        const activeType = document.querySelector('.toggle-buttons .active').id.replace('Btn', '');
+        loadAnalytics(activeType, currentPeriod);
+
+        // Remove active class from all time period buttons and add it to the clicked button
+        document.querySelectorAll('.time-period-buttons button').forEach(button => {
+            button.classList.remove('active');
+        });
+        event.target.classList.add('active');
+    }
+
+    function loadAnalytics(type, period) {
+        fetch(`/get_analytics_data?type=${type}&period=${period}`)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok ' + response.statusText);
+                }
+                return response.json();
+            })
+            .then(data => {
+                const ctx = document.getElementById('analyticsChart').getContext('2d');
+                const noDataMessage = document.getElementById('noDataMessage');
+
+                if (data.values.length === 0) {
+                    noDataMessage.style.display = 'block';
+                    ctx.canvas.style.display = 'none';
+                } else {
+                    noDataMessage.style.display = 'none';
+                    ctx.canvas.style.display = 'block';
+
+                    // Check if the chart instance exists and destroy it if it does
+                    if (window.analyticsChart instanceof Chart) {
+                        window.analyticsChart.destroy();
+                    }
+
+                    // Create a new chart instance
+                    window.analyticsChart = new Chart(ctx, {
+                        type: 'pie',
+                        data: {
+                            labels: data.labels,
+                            datasets: [{
+                                label: `${type === 'expenses' ? 'Расходы' : 'Доходы'} по категориям`,
+                                data: data.values,
+                                backgroundColor: data.labels.map(label => getCategoryColor(label))
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            plugins: {
+                                legend: {
+                                    position: 'right',
+                                },
+                                tooltip: {
+                                    callbacks: {
+                                        label: function(context) {
+                                            const total = data.values.reduce((acc, value) => acc + value, 0);
+                                            const value = context.raw;
+                                            const percentage = ((value / total) * 100).toFixed(2);
+                                            return `${data.labels[context.dataIndex]}: ${value} ₽ (${percentage}%)`;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+            })
+            .catch(error => console.error('Error loading analytics data:', error));
+
+        toggleActiveButton(type);
+    }
+
+    function toggleActiveButton(type) {
+        document.getElementById('expensesBtn').classList.toggle('active', type === 'expenses');
+        document.getElementById('incomesBtn').classList.toggle('active', type === 'incomes');
+    }
+
+    function getCategoryColor(category) {
+        const categoryColors = {
+            'Продукты': '#f06767',
+            'Косметика и гигиена': '#f09c67',
+            'Детские товары': '#f0c567',
+            'Товары для дома, дачи, авто': '#e2f067',
+            'Бытовая химия и уборка': '#b2f067',
+            'Одежда': '#6cf067',
+            'Зоотовары': '#67f0b5',
+            'Бытовая техника и электроника': '#67f0e5',
+            'Спорт и активный отдых': '#67c7f0',
+            'Здоровье и медицина': '#6795f0',
+            'ЖКХ': '#6967f0',
+            'Кафе и рестораны': '#a767f0',
+            'Транспорт': '#e967f0',
+            'Культура': '#f067a5',
+            'Зарплата': '#f06767',
+            'Инвестиции': '#f0c567',
+            'Стипендия': '#b2f067',
+            'Пенсия': '#67f0b5',
+            'Подарок': '#67c7f0'
+        };
+        return categoryColors[category] || '#cccccc'; // Default color if category is not in the map
+    }
+
+    function downloadReport() {
+        const grouping = document.querySelector('input[name="grouping"]:checked').value;
+        const fileFormat = document.querySelector('input[name="fileFormat"]:checked').value;
+        const activeType = document.querySelector('.toggle-buttons .active').id.replace('Btn', '');
+
+        const url = `/download_report?type=${activeType}&period=${currentPeriod}&grouping=${grouping}&format=${fileFormat}`;
+        window.location.href = url;
+    }
+</script>
+{% endblock %}
+
+
+
+
+
+
+
+

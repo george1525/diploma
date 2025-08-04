@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block body %}
+{{ super() }}
+
+<script>
+    // Function to clear all flash messages
+    function clearFlashMessages() {
+        const flashMessages = document.querySelectorAll('.flash');
+        flashMessages.forEach(msg => msg.remove());
+    }
+</script>
+
+{% for cat, msg in get_flashed_messages(True) %}
+<script>
+    // Clear existing flash messages
+    clearFlashMessages();
+</script>
+<div class="flash {{cat}}"> {{msg}} </div>
+{% endfor %}
+
+<div class="toggle-buttons">
+    <button type="button" id="expenseButton" class="toggle-btn">Расход</button>
+    <button type="button" id="incomeButton" class="toggle-btn">Доход</button>
+</div>
+<div id="expenseForm" class="form-container">
+    <form action="{{url_for('addExpense')}}" method="post" class="form-contact">
+        <input type="hidden" name="form_type" value="expense">
+        <p><label>Название товара или услуги: </label> <input type="text" name="name" required></p>
+        <p><label>Стоимость: </label> <input type="text" name="cost" required></p>
+        <p><label>Категория: </label>
+            <select name="category">
+                <option value="Продукты">Продукты</option>
+                <option value="Косметика и гигиена">Косметика и гигиена</option>
+                <option value="Детские товары">Детские товары</option>
+                <option value="Товары для дома, дачи, авто">Товары для дома, дачи, авто</option>
+                <option value="Бытовая химия и уборка">Бытовая химия и уборка</option>
+                <option value="Одежда">Одежда</option>
+                <option value="Зоотовары">Зоотовары</option>
+                <option value="Бытовая техника и электроника">Бытовая техника и электроника</option>
+                <option value="Спорт и активный отдых">Спорт и активный отдых</option>
+                <option value="Здоровье и медицина">Здоровье и медицина</option>
+                <option value="ЖКХ">ЖКХ</option>
+                <option value="Кафе и рестораны">Кафе и рестораны</option>
+                <option value="Транспорт">Транспорт</option>
+                <option value="Культура">Культура</option>
+            </select>
+        </p>
+        <p><input type="submit" value="Добавить"></p>
+    </form>
+</div>
+<div id="incomeForm" class="form-container" style="display: none;">
+    <form action="{{url_for('addExpense')}}" method="post" class="form-contact">
+        <input type="hidden" name="form_type" value="income">
+        <p><label>Источник дохода: </label> <select name="source">
+                <option value="Зарплата">Зарплата</option>
+                <option value="Инвестиции">Инвестиции</option>
+                <option value="Стипендия">Стипендия</option>
+                <option value="Пенсия">Пенсия</option>
+                <option value="Подарок">Подарок</option>
+            </select>
+        </p>
+        <p><label>Сумма: </label> <input type="number" name="amount" required></p>
+        <p><input type="submit" value="Добавить"></p>
+    </form>
+</div>
+
+<script>
+    document.getElementById('expenseButton').addEventListener('click', function() {
+        document.getElementById('expenseForm').style.display = 'block';
+        document.getElementById('incomeForm').style.display = 'none';
+        this.classList.add('active');
+        document.getElementById('incomeButton').classList.remove('active');
+    });
+
+    document.getElementById('incomeButton').addEventListener('click', function() {
+        document.getElementById('expenseForm').style.display = 'none';
+        document.getElementById('incomeForm').style.display = 'block';
+        this.classList.add('active');
+        document.getElementById('expenseButton').classList.remove('active');
+    });
+</script>
+
+{% endblock %}
+

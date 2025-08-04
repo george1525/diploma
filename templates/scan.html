@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block body %}
+{{ super() }}
+
+<div class="scan-container">
+    <form class="formUpload" action="{{ url_for('upload_receipt') }}" method="post" enctype="multipart/form-data" id="uploadForm">
+        <label class="input-file">
+            <input style="margin:0 auto" type="file" id="receipt" name="receipt" accept="image/*" required onchange="generateCategories()">
+            <span>Выберите файл</span>
+        </label>
+    </form>
+
+    {% if product_info %}
+       <form class="tableForm" action="{{ url_for('save_expenses') }}" method="post" onsubmit="return submitForm()">
+            <table>
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th class="thName">Название</th>
+                        <th>Сумма</th>
+                        <th>Категория</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in product_info %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td class="tdName">{{ product.name }}</td>
+                            <td>{{ product.sum }} ₽</td>
+                            <td>
+                                <select name="category_{{ loop.index }}">
+                                    <option value="{{ product.category }}">{{ product.category }}</option>
+                                    {% for category in product.unique_categories %}
+                                        <option value="{{ category }}">{{ category }}</option>
+                                    {% endfor %}
+                                </select>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <input type="hidden" name="minimal_product_info" id="minimal_product_info">
+            <button class="submit" type="submit">Добавить</button>
+        </form>
+    {% endif %}
+</div>
+
+<script>
+  function generateCategories() {
+        document.getElementById('uploadForm').submit();
+    }
+
+    function submitForm() {
+        console.log('Форма отправляется');
+        var productRows = document.querySelectorAll('.tableForm tbody tr');
+        var minimal_product_info = [];
+
+        productRows.forEach(function(row) {
+            var name = row.querySelector('.tdName').textContent;
+            var sum = row.querySelector('td:nth-child(3)').textContent.replace(' ₽', '');
+            var category = row.querySelector('select').value;
+            minimal_product_info.push({ name: name, sum: sum, category: category });
+        });
+
+
+        console.log('minimal_product_info:', minimal_product_info);
+
+        if (minimal_product_info.length === 0) {
+            alert('Нет данных для отправки.');
+            return false; // Предотвращаем отправку формы, если данных нет
+        }
+
+        document.getElementById('minimal_product_info').value = JSON.stringify(minimal_product_info);
+
+        console.log('JSON.stringify(minimal_product_info):', JSON.stringify(minimal_product_info));
+
+        return true; // Разрешаем отправку формы
+    }
+</script>
+
+{% endblock %}
+
+
+

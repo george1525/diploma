@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block body %}
+    {{super()}}
+{% for cat, msg in get_flashed_messages(True) %}
+<div class="flash {{cat}}">{{msg}}</div>
+{% endfor %}
+<h2 style="text-align:center; font-family:Arial; margin-top:50px; display:block;">Вход на сайт</h2>
+<form action="/login" method="post" class="form-contact">
+    <p> <label>Email: </label> <input type="text" name="email" placeholder="example@mail.ru" value="" requied/>
+    <p> <label>Пароль: </label> <input type="password" name="psw" value="" requied/>
+    <div class="checkbox-container">
+    <label>Запомнить меня</label>
+    <input type="checkbox" name="remainme"/>
+    </div>
+    <p> <input type="submit" value="Войти"/>
+    <hr align=left width="100%">
+    <p class="center-link"><a href="{{url_for('register')}}">Регистрация</a>
+</form>
+{% endblock %}

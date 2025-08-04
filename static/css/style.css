@@ -1,0 +1,551 @@
+body {
+    background-image: url("https://george1525.github.io/diploma/img/bg.png");
+    background-size: cover;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    height:1000px;
+}
+
+header {
+    background-color: #3498db; /* Синий цвет шапки */
+    padding: 15px;
+    height: 40px;
+}
+
+.header-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin-top:8px;
+}
+
+.headerLinks {
+    list-style-type: none; /* Убираем маркеры */
+    padding: 0; /* Убираем отступы */
+    margin: 0 auto; /* Центрируем список */
+    display: flex; /* Размещаем элементы горизонтально */
+}
+
+.headerLinks li {
+    margin-right: 10px; /* Задаем промежуток между элементами */
+}
+
+.headerLinks li a {
+    text-decoration: none; /* Убираем подчеркнутость у ссылок */
+}
+
+.headerLinks li:last-child {
+    margin-right: 0; /* Убираем правый отступ у последнего элемента */
+}
+
+.nav-link {
+    background-color: #3498db; /* Синий цвет кнопок */
+    color: #ffffff; /* Белый цвет текста на кнопках */
+    padding: 10px 20px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-size: larger;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background-color: #2ecc71;
+}
+
+.nav-link:active {
+    background-color: #2ecc71;
+}
+
+.loginBtn {
+    background-color: #3498db; /* Синий цвет кнопок */
+    color: #ffffff; /* Белый цвет текста на кнопках */
+    padding: 10px 20px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-size: larger;
+    position: absolute;
+    right: 15px; /* Смещение кнопки к правому краю */
+}
+
+.loginBtn:hover {
+    background-color: #2ecc71;
+}
+
+ul {
+    display: block;
+    list-style-type: disc;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+    padding-inline-start: 40px;
+    unicode-bidi: isolate;
+}
+
+.container {
+    width:50%;
+    background-color:white;
+    height:100%;
+    margin:0;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.1);
+    padding-top: 1px; /* Small padding to prevent margin collapse */
+    display: table;
+    padding-left:30px;
+    padding-right:30px;
+}
+
+form {
+    margin-left:15px;
+}
+form {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px; /* Максимальная ширина формы */
+    margin: 100px auto; /* Центрирование формы */
+    vertical-align: middle
+}
+
+form p {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px;
+}
+
+form label {
+    margin-bottom: 5px;
+}
+
+form input[type="text"],
+form input[type="password"] {
+    padding: 8px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+form input[type="submit"] {
+    padding: 10px 15px;
+    font-size: 16px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+form input[type="submit"]:hover {
+    background-color: #45a049;
+}
+
+.checkbox-container {
+    display: flex;
+
+}
+
+.checkbox-container label {
+    margin-top:3px;
+    margin-right: 5px; /* Расстояние между текстом и чекбоксом */
+}
+
+.center-link {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.center-link a {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+}
+
+.flash {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    font-size: 16px;
+    text-align: center;
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.flash.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.flash.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.flash.info {
+    background-color: #d7def8;
+    color: #1c2a72;
+    border: 1px solid #d7def8;
+}
+
+.toggle-buttons {
+    text-align: center;
+    margin-bottom: 20px;
+    margin-top:20px;
+}
+
+.toggle-btn {
+    background-color: #3498db; /* Default blue color */
+    color: #ffffff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: larger;
+    margin: 0 0;
+    width:200px;
+    transition: background-color 0.3s
+
+}
+
+.toggle-btn.active {
+    background-color: #2ecc71; /* Green color when active */
+}
+.toggle-btn:hover {
+    background-color: #2ecc71; /* Green color when active */
+}
+
+.form-container {
+    display: none;
+}
+
+.listHistory {
+    list-style-type: none;
+    padding: 0;
+    margin: 0 auto;
+    width: fit-content;
+}
+
+.listHistory li {
+    margin: 10px 0;
+}
+
+.listHistory div {
+    width: 500px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    background-color: #f9f9f9;
+}
+
+.listHistory .details {
+    display: flex;
+    flex-direction: column;
+    flex: 3;
+    text-align: left;
+    border:none;
+}
+
+.listHistory .cost,
+.listHistory .amount {
+    flex: 1;
+    text-align: right;
+    align-self: center;
+    font-size:large;
+    font-family:Arial;
+    font-weight:700;
+}
+
+.listHistory .amount {
+    color: #21c000; /* Specific color for income amounts */
+}
+
+.listHistory p {
+    margin: 5px 0;
+}
+
+.name, .source {
+    font-size:larger;
+    font-family:Arial;
+}
+.category {
+    color:#969696;
+    font-family:Arial;
+    font-size:smaller;
+
+}
+
+.deleteBtn {
+    background-image: url('/static/images/delete.png'); /* Установка изображения как фона */
+    background-size: contain; /* Изображение растягивается, чтобы полностью поместиться в элементе */
+    background-repeat: no-repeat; /* Изображение не повторяется */
+    background-position: center; /* Центрирование изображения */
+    color: transparent; /* Прозрачный текст, чтобы он не отображался поверх изображения */
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 30px; /* Устанавливаем фиксированную ширину */
+    height: 30px; /* Устанавливаем фиксированную высоту */
+    margin-left:10px;
+    transition: background-image 0.3s;
+}
+.deleteBtn:hover {
+    background-image: url('/static/images/delete2.png'); /* Установка изображения как фона */
+}
+.date-header {
+    font-weight: bold;
+    margin-top: 20px;
+    text-align: left;
+}
+
+    .scan-container {
+    text-align: center; /* Center content in the container */
+    margin-top: 20px; /* Margin at the top of the container */
+}
+
+table {
+    margin-left: auto; /* Center the table */
+    margin-right: auto; /* Center the table */
+    border-collapse: collapse; /* Collapse table borders */
+}
+
+th {
+    text-align: center; /* Center text in header cells */
+    border: 1px solid #dddddd; /* Border for header cells */
+    padding: 8px; /* Padding in header cells */
+    background-color: #f2f2f2; /* Background color for header cells */
+}
+
+td {
+    border: 1px solid #dddddd; /* Border for data cells */
+    text-align: center; /* Center text in data cells */
+    padding: 8px; /* Padding in data cells */
+    word-wrap: break-word; /* Allow word wrap in data cells */
+}
+
+.tdName {
+    text-align: left; /* Left-align text in cells with class .tdName */
+    word-wrap: break-word; /* Allow word wrap */
+}
+.formUpload {
+    margin-top:20px;
+    margin-bottom:20px;
+}
+
+.tableForm {
+    /* Add specific styles for the tableForm class */
+    max-width:800px;
+    margin: 0 auto;
+    text-align: left; /* Or any specific styles you need */
+}
+.submit {
+    width:400px;
+    margin: 20px auto;
+    background-color: #3498db; /* Синий цвет кнопок */
+    color: #ffffff; /* Белый цвет текста на кнопках */
+    padding: 10px 20px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-size: larger;
+}
+
+.submit:hover {
+    background-color: #2ecc71; /* Синий цвет кнопок */
+}
+
+.input-file {
+	position: relative;
+	display: inline-block;
+}
+.input-file span {
+	position: relative;
+	display: inline-block;
+	cursor: pointer;
+	outline: none;
+	text-decoration: none;
+	font-size: larger;
+	vertical-align: middle;
+	color: rgb(255 255 255);
+	text-align: center;
+	border-radius: 20px;
+	background-color: #3498db;
+	line-height: 22px;
+	height: 40px;
+	padding: 10px 20px;
+	box-sizing: border-box;
+	border: none;
+	margin: 0;
+	transition: background-color 0.2s;
+    font-family: Arial;
+    width:400px;
+}
+.input-file input[type=file] {
+	position: absolute;
+	z-index: -1;
+	opacity: 0;
+	display: block;
+	width: 0;
+	height: 0;
+}
+
+/* Focus */
+.input-file input[type=file]:focus + span {
+	box-shadow: 0 0 0 0.2rem rgba(0,123,255,.25);
+}
+
+/* Hover/active */
+.input-file:hover span {
+	background-color: #2ecc71;
+}
+
+/* Disabled */
+.input-file input[type=file]:disabled + span {
+	background-color: #eee;
+}
+
+label.input-file {
+    margin:0;
+}
+
+    .toggle-buttons button, .time-period-buttons button, .download-section button {
+        background-color: #3498db;
+        border: none;
+        color: white;
+        padding: 10px 20px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 16px;
+        margin: 4px 2px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        border-radius: 20px;
+    }
+
+    .time-period-buttons button {
+        width: 120px;
+    }
+
+    .time-period-buttons button.active {
+        background-color: #2ecc71;
+    }
+
+    .toggle-buttons button.active {
+        background-color: #2ecc71;
+    }
+
+    .time-period-buttons button:hover, .download-section button:hover, .toggle-buttons button:hover {
+        background-color: #2ecc71;
+    }
+
+    .download-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: -50px;
+    }
+
+    .download-menu {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .grouping-options, .file-format-options {
+        margin-bottom: 10px;
+    }
+   body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f9;
+        color: #333;
+        margin: 0;
+        padding: 0;
+    }
+    .container-index {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    .hero {
+        text-align: center;
+        padding: 50px 20px;
+        background: #3498db;
+        color: white;
+        border-radius: 10px;
+    }
+    .hero h1 {
+        margin: 0;
+        font-size: 48px;
+        font-weight: bold;
+    }
+    .hero p {
+        font-size: 20px;
+    }
+    .features {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        margin-top: 40px;
+    }
+    .feature {
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        padding: 20px;
+        width: 30%;
+        margin-bottom: 20px;
+        text-align: center;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s;
+    }
+    .feature:hover {
+        transform: translateY(-10px);
+    }
+    .feature h3 {
+        font-size: 24px;
+        margin: 0 0 10px 0;
+    }
+    .feature p {
+        font-size: 16px;
+        color: #666;
+    }
+    .cta {
+        text-align: center;
+        margin-top: 40px;
+    }
+    .cta a {
+        background: #2ecc71;
+        color: white;
+        padding: 15px 30px;
+        text-decoration: none;
+        font-size: 18px;
+        border-radius: 25px;
+        transition: background-color 0.3s;
+    }
+    .cta a:hover {
+        background-color: #27ae60;
+    }
+
+.form-contact {
+    margin-top:50px;
+}
+
+#noDataMessage {
+    font-size:larger;
+    font-family:Arial;
+    margin-top:280px;
+    margin-bottom:280px;
+    text-align: center;
+    color: #7f8c8d;
+    display: none;
+}
